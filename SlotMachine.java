@@ -38,7 +38,7 @@ public class SlotMachine {
 
             System.out.println("Please enter the amount you want to bet:");
             bet = scanner.nextInt();
-
+scanner.close();
             if (bet > balance || bet < 0) {
 
                 System.out.println("Invalid input. Your bet cannot be higher than your balance or lower than 0!!!");
