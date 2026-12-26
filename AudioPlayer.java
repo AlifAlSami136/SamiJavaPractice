@@ -5,6 +5,7 @@ import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
+public class AudioPlayer{
 
 public static void main(String[] args) {
 
@@ -17,6 +18,29 @@ public static void main(String[] args) {
 
         Clip clip = AudioSystem.getClip();
       clip.open(audioStream);
+
+     String response = " ";
+
+      while(!respone.equals("Q")){
+
+        System.out.println("P = PLAY");
+          System.out.println("Q = QUIT");
+          System.out.println("R = RESET");
+          System.out.println("S = STOP");
+      respone = scanner.next().toUpperCase();
+      }
+
+
+switch(respone) {
+
+case "P"-> clip.start();
+  case "Q"-> clip.quit();
+  case "R"-> clip.reset();
+  case "S"-> clip.stop();
+    default -> System.out.println("Invalid choice");
+    
+}
+      
 catch(FileNotFoundException){
   System.out.println("Could not locate file ");
   
@@ -32,5 +56,7 @@ catch(FileNotFoundException){
     }
 finally {
   System.out.println("Goodbye!");
+
+}
 }
 }
