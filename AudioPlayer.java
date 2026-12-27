@@ -35,7 +35,7 @@ switch(respone) {
 
 case "P"-> clip.start();
   case "Q"-> clip.quit();
-  case "R"-> clip.reset();
+  case "R"-> clip.setMicrosecondPosition(0);
   case "S"-> clip.stop();
     default -> System.out.println("Invalid choice");
     
