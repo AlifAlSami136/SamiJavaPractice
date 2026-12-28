@@ -4,15 +4,6 @@
  -wordDash in a ArrayList
  -Dashes in a loop to remove brackets and the commas
  -
-
-
-
-
-
-
-
-
-
  */
 
 import java.util.Random;
@@ -41,7 +32,12 @@ public class HangmanGame {
         System.out.println("************************************");
         System.out.println("  WELCOME TO JAVA HANGMAN GAME !!!!! ");
         System.out.println("************************************");
+ 
 
+while(wrongGuesses < 6){
+
+     String getHangmanArt = getHangmanArt(wrongGuesses);
+System.out.println(getHangmanArt);
         System.out.print("Word:");
 
         for (Character c : wordDash) {
@@ -60,13 +56,30 @@ public class HangmanGame {
                     wordDash.set(i, guess);
                 }
             }
-
+if(!wordDash.contains("_")){
+    System.out.println(getHangmanArt(wrongGuesses));
+    System.out.println("You Win ");
+    System.out.println("Game over");
+    System.out.println("The word was : " + word);
+    break;
+}
             System.out.println("Correct guess!");
+         
         }else{
             System.out.println("Wrong guess!");
         }
 
-        String getHangmanArt = getHangmanArt(wrongGuesses);
+       
+
+        }
+
+
+
+        if (wrongGuesses <= 6){
+            System.out.println(getHangmanArt(wrongGuesses));
+        System.out.println("Game Over");
+        System.out.println("The word was:" + word);
+        }
 
 //        System.out.println(getHangmanArt);
 
@@ -123,6 +136,3 @@ public class HangmanGame {
 
 
 }
-
-
-
