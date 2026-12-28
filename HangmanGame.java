@@ -15,98 +15,110 @@
 
  */
 
-
-import java.sql.SQLOutput;
+import java.util.Random;
+import java.util.Scanner;
 import java.util.ArrayList;
 
 public class HangmanGame {
 
 
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Random rand = new Random();
+        int wrongGuesses = 0;
 
-    public static void main(String[] args){
-int wrongGuesses = 0 ;
+        String word = "pizza";
+ char guess;
 
-String word = "pizza";
-
-
-
-
-
-    ArrayList<Character> wordDash = new ArrayList<>();
+        ArrayList<Character> wordDash = new ArrayList<>();
 
 
-    for(int i = 0; i < word.length(); i++){
-        wordDash.add('_');
-    }
+        for (int i = 0; i < word.length(); i++) {
+            wordDash.add('_');
+        }
 
         System.out.println(wordDash);
-    System.out.println("************************************");
-    System.out.println("  WELCOME TO JAVA HANGMAN GAME !!!!! ");
-    System.out.println("************************************");
+        System.out.println("************************************");
+        System.out.println("  WELCOME TO JAVA HANGMAN GAME !!!!! ");
+        System.out.println("************************************");
 
         System.out.print("Word:");
 
-        for(Character c : wordDash){
+        for (Character c : wordDash) {
 
-            System.out.print(c +" ");
+            System.out.print(c + " ");
         }
 
+        System.out.println("Please enter your guess: ");
+        guess = scanner.next().toUpperCase().charAt(0);
 
-String getHangmanArt = getHangmanArt(wrongGuesses);
+        if(word.indexOf(guess) >= 0){
+
+            for(int i = 0; i < word.length(); i++){
+
+                if(word.charAt(i) == guess){
+                    wordDash.set(i, guess);
+                }
+            }
+
+            System.out.println("Correct guess!");
+        }else{
+            System.out.println("Wrong guess!");
+        }
+
+        String getHangmanArt = getHangmanArt(wrongGuesses);
 
 //        System.out.println(getHangmanArt);
 
     }
 
-    static String getHangmanArt(int wrongGuesses){
+    static String getHangmanArt(int wrongGuesses) {
 
 
-return switch(wrongGuesses){
-case 0-> """
-          
-          
-          
-          """;
-case 1-> """
-           O 
-             
-             
-          """;
-case 2 ->  """
-            O
-             \
-          
-          """;
-case 3 ->  """
-            O
-           / \\
+        return switch (wrongGuesses) {
+            case 0 -> """
                     
-          """;
-case 4 ->  """
-            O          
-           / \\
-           /  
-          """;
-case 5->  """
-          O          
-         / \\
-         / \\ 
-          
-          
-          """;
-case 6-> """
-          O          
-         /|\\
-         / \\ 
-        
-        """;
+                    
+                    
+                    """;
+            case 1 -> """
+                     O 
+                    
+                    
+                    """;
+            case 2 -> """
+                      O
+                       \
+                    
+                    """;
+            case 3 -> """
+                      O
+                     / \\
+                    
+                    """;
+            case 4 -> """
+                      O          
+                     / \\
+                     /  
+                    """;
+            case 5 -> """
+                     O          
+                    / \\
+                    / \\ 
+                    
+                    
+                    """;
+            case 6 -> """
+                      O          
+                     /|\\
+                     / \\ 
+                    
+                    """;
 
 
+            default -> "Invalid Guess!";
 
-
-default -> "Invalid Guess!";
-
-};
+        };
     }
 
 
